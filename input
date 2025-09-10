@@ -1,0 +1,43 @@
+def take_input(dimension ,color_passive):
+    base_font = pygame.font.Font(None, 32)
+    color=color_passive
+    user_text = ''
+    input_rect = pygame.Rect(dimension)
+    active = False
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if input_rect.collidepoint(event.pos):
+                    active = True
+                else:
+                    active = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_BACKSPACE:
+                    user_text = user_text[:-1]
+                elif event.key == pygame.K_F1:
+                    c = user_text
+#                    print(c)
+                else:
+                    user_text += event.unicode
+        pygame.display.update()
+
+        if active:
+            color = color_passive
+        pygame.draw.rect(screen, (255,255,255), input_rect)
+        pygame.draw.rect(screen, color, input_rect,2)
+        text_surface = base_font.render(user_text, True, (100, 100, 255))
+        screen.blit(text_surface, (input_rect.x + 30, input_rect.y+3))
+        input_rect.w = max(100, text_surface.get_width() + 10)
+        pygame.display.flip()
+#        print(user_text)
+        clock.tick(60)
+        pygame.display.update()
+        if len(user_text)>0:
+            break
+    clock.tick(1)
+    return(user_text)
+
